@@ -1,0 +1,579 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --rotate-y {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.25rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Ministry of Mines and Energy Cambodia theme colors */
+    --mme-blue: #1e4d8c;
+    --mme-green: #2d8a4e;
+    --mme-gold: #e8a317;
+    --mme-dark: #1a2b4a;
+    --mme-light-blue: #3b7dd8;
+  }
+
+  body {
+    font-family: 'Geologica', sans-serif;
+    font-weight: 300;
+    color: #2a2520;
+    background: #f5f1eb;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    color: #2a2520;
+  }
+}
+
+/* Navigation styles - HIGH CONTRAST */
+.main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  z-index: 100;
+  background: rgba(245, 241, 235, 0.95);
+  border-bottom: 1px solid #d6cfc5;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.main-nav .nav-link {
+  color: #2a2520;
+  font-weight: 500;
+  transition: color 0.4s ease;
+  letter-spacing: 0.08em;
+}
+
+.main-nav .nav-link:hover {
+  color: #1e4d8c;
+}
+
+.main-nav .nav-brand {
+  color: #1e4d8c;
+  font-weight: 400;
+  transition: color 0.4s ease;
+}
+
+.main-nav.scrolled {
+  background: rgba(26, 43, 74, 0.92);
+  border-bottom-color: rgba(59, 125, 216, 0.3);
+  backdrop-filter: blur(12px);
+}
+
+.main-nav.scrolled .nav-link {
+  color: rgba(240, 235, 227, 0.8);
+  font-weight: 500;
+}
+
+.main-nav.scrolled .nav-link:hover {
+  color: #e8a317;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.main-nav.scrolled .nav-brand {
+  color: #e8a317;
+}
+
+.main-nav.scrolled .nav-brand span {
+  color: #f0ebe3;
+}
+
+.main-nav .nav-brand span {
+  color: #1e4d8c;
+}
+
+/* Terrain slider styling */
+.terrain-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(240, 235, 227, 0.3);
+  outline: none;
+  margin: 16px 0;
+  border-radius: 1px;
+}
+
+.terrain-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e8a317;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 8px rgba(232, 163, 23, 0.4);
+}
+
+.terrain-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e8a317;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 8px rgba(232, 163, 23, 0.4);
+}
+
+/* Deep-offset panel well */
+.deep-offset-well {
+  background: #d6cfc5;
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: inset 2px 2px 8px rgba(61, 56, 50, 0.06), inset -1px -1px 4px rgba(240, 235, 227, 0.4);
+}
+
+.deep-offset-well .inner-block {
+  background: #e6dfd4;
+  border-radius: 2px;
+  padding: 32px;
+  box-shadow: 4px 4px 12px rgba(61, 56, 50, 0.08), -2px -2px 6px rgba(240, 235, 227, 0.5);
+}
+
+/* Slab chamfer motif */
+.slab-chamfer {
+  position: relative;
+}
+
+.slab-chamfer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d6cfc5 10%, #d6cfc5 90%, transparent);
+}
+
+/* Section label */
+.section-label {
+  font-family: 'Geologica', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Slide-in block animation */
+@keyframes slideInRight {
+  0% {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-block {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+.slide-in-block.is-visible {
+  animation: slideInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.slide-in-block:nth-child(1).is-visible { animation-delay: 0s; }
+.slide-in-block:nth-child(2).is-visible { animation-delay: 0.12s; }
+.slide-in-block:nth-child(3).is-visible { animation-delay: 0.24s; }
+.slide-in-block:nth-child(4).is-visible { animation-delay: 0.36s; }
+.slide-in-block:nth-child(5).is-visible { animation-delay: 0.48s; }
+
+/* Carousel ring styles - GSAP driven */
+.carousel-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-item {
+  position: absolute;
+  aspect-ratio: 160/240;
+  width: 160px;
+  border-radius: 4px;
+  backface-visibility: hidden;
+}
+
+/* Report card styling */
+.report-card {
+  background: #e6dfd4;
+  border-radius: 4px;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(30, 77, 140, 0.1);
+}
+
+/* Mineral map marker */
+.mineral-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c46a30;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.mineral-marker:hover {
+  transform: scale(1.5);
+}
+
+.mineral-marker:hover .marker-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.marker-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #3d3832;
+  color: #f0ebe3;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-family: 'Geologica', sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+/* Method tag pill */
+.method-tag {
+  background: #f0ebe3;
+  color: #5c544a;
+  font-family: 'Geologica', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 2px;
+  display: inline-block;
+  margin-right: 6px;
+  margin-top: 4px;
+}
+
+/* Form input styling */
+.form-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #d6cfc5;
+  padding: 12px 0;
+  font-family: 'Geologica', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #2a2520;
+  outline: none;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-bottom-color: #1e4d8c;
+}
+
+.form-input::placeholder {
+  color: #8a7e72;
+}
+
+/* Process section - new animated styles */
+.process-flow-line {
+  position: absolute;
+  top: 60px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: linear-gradient(90deg, #1e4d8c, #2d8a4e, #e8a317);
+  z-index: 0;
+}
+
+.process-step-v2 {
+  text-align: center;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 24px;
+  box-shadow: 0 4px 16px rgba(30, 77, 140, 0.15);
+}
+
+/* Equipment card image */
+.equipment-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 2px 2px 0 0;
+  display: block;
+}
+
+/* ========================
+   RESPONSIVE STYLES
+   ======================== */
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  /* Hero section mobile */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    padding-bottom: 40px !important;
+    align-content: center !important;
+  }
+
+  .hero-headline {
+    font-size: 40px !important;
+  }
+
+  .hero-body {
+    font-size: 15px !important;
+    max-width: 100% !important;
+  }
+
+  .hero-control-panel {
+    justify-self: center !important;
+    margin-top: 32px;
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  .hero-control-panel > div {
+    max-width: 100% !important;
+  }
+
+  /* Navigation mobile */
+  .main-nav {
+    height: 48px;
+  }
+
+  .nav-links-container {
+    display: none !important;
+  }
+
+  .nav-links-container.mobile-open {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 48px;
+    left: 0;
+    right: 0;
+    background: rgba(26, 43, 74, 0.98);
+    padding: 16px 24px;
+    gap: 0 !important;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-links-container.mobile-open .nav-link {
+    color: #f0ebe3 !important;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(240, 235, 227, 0.1);
+    font-size: 14px;
+  }
+
+  .hamburger-btn {
+    display: flex !important;
+  }
+
+  /* Services grid mobile */
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .services-sticky {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .services-headline {
+    font-size: 32px !important;
+  }
+
+  /* Equipment grid mobile */
+  .equipment-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* Process flow mobile */
+  .process-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .process-grid .connecting-line {
+    display: none !important;
+  }
+
+  .process-card {
+    padding: 16px !important;
+  }
+
+  /* Mineral map mobile */
+  .mineral-map-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Contact mobile */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Footer mobile */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+
+  /* General mobile adjustments */
+  .section-headline {
+    font-size: 32px !important;
+  }
+
+  .section-padding {
+    padding: 64px 16px !important;
+  }
+
+  .client-logo-grid {
+    gap: 24px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Carousel mobile */
+  .carousel-section {
+    height: auto !important;
+  }
+
+  .carousel-sticky {
+    position: relative !important;
+    height: auto !important;
+  }
+
+  .carousel-ring-container {
+    perspective: 600px !important;
+  }
+
+  .carousel-item {
+    width: 120px !important;
+    height: 180px !important;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-headline {
+    font-size: 52px !important;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+
+  .services-sticky {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .equipment-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* Hamburger button (hidden on desktop) */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger-btn span {
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide-in-block.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
